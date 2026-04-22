@@ -1,0 +1,29 @@
+from core.affiliate import get_offer
+
+
+def generate_metadata(topic):
+
+    offer = get_offer()
+
+    title = f"{topic} (What They’re Not Telling You)"
+
+    description = f"""
+{topic} is changing fast.
+
+{offer['cta']}
+{offer['link']}
+
+Stay ahead or get left behind.
+
+#AI #makemoneyonline #passiveincome #automation
+"""
+
+    tags = [
+        "AI money",
+        "passive income",
+        "make money online",
+        "automation",
+        "side hustle"
+    ]
+
+    return title, description, tags

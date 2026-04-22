@@ -1,0 +1,1 @@
+from funnel.server import app

@@ -1,0 +1,16 @@
+import os
+
+def upload_tiktok(video_path, caption):
+
+    print("[TIKTOK] Upload placeholder")
+
+    # REALITY:
+    # TikTok has no stable public upload API
+    # Options:
+    # 1. Selenium automation (risky)
+    # 2. Manual assist (recommended early stage)
+
+    return {
+        "status": "pending_manual_upload",
+        "video": video_path
+    }

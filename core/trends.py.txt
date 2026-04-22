@@ -1,0 +1,20 @@
+import random
+
+# fallback trending topics (safe, no API dependency)
+BASE_TOPICS = [
+    "AI side hustles 2026",
+    "How people are making money with AI",
+    "Automation replacing jobs",
+    "Digital wealth shift",
+    "Passive income systems",
+    "AI tools making millions",
+    "Future of online income",
+    "Hidden tech opportunities",
+]
+
+
+def get_trending_topics(n=5):
+    """
+    Lightweight trend generator (upgrade to real scraping later)
+    """
+    return random.sample(BASE_TOPICS, n)

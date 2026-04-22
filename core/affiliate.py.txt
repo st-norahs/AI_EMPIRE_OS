@@ -1,0 +1,15 @@
+def get_offer():
+
+    offer = random.choice(OFFERS)
+
+    # simple variation
+    variations = [
+        offer["cta"],
+        "Don’t miss this opportunity:",
+        "This is what people are using right now:",
+        "If you're serious, start here:"
+    ]
+
+    offer["cta"] = random.choice(variations)
+
+    return offer

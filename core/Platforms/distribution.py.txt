@@ -1,0 +1,17 @@
+from platforms.tiktok import upload_tiktok
+from platforms.instagram import upload_instagram
+
+
+def distribute(video, title, description):
+
+    print("\n[DISTRIBUTION STARTED]")
+
+    tiktok = upload_tiktok(video, title)
+    instagram = upload_instagram(video, description)
+
+    print("[DISTRIBUTION COMPLETE]")
+
+    return {
+        "tiktok": tiktok,
+        "instagram": instagram
+    }

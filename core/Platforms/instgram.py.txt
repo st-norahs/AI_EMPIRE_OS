@@ -1,0 +1,8 @@
+def upload_instagram(video_path, caption):
+
+    print("[INSTAGRAM] Upload placeholder")
+
+    return {
+        "status": "pending_manual_upload",
+        "video": video_path
+    }

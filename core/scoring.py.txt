@@ -1,0 +1,36 @@
+import re
+
+POWER_WORDS = [
+    "secret", "hidden", "truth", "explode",
+    "nobody", "replace", "rich", "late",
+    "fast", "now", "future", "warning"
+]
+
+def score_hook(hook):
+
+    score = 0
+
+    # length optimization
+    if 40 <= len(hook) <= 90:
+        score += 2
+
+    # power words
+    for word in POWER_WORDS:
+        if word in hook.lower():
+            score += 2
+
+    # curiosity triggers
+    if any(x in hook.lower() for x in ["why", "how", "this"]):
+        score += 1
+
+    # urgency
+    if any(x in hook.lower() for x in ["now", "today", "already"]):
+        score += 2
+
+    return score
+
+
+def pick_best_hook(hooks):
+    scored = [(hook, score_hook(hook)) for hook in hooks]
+    scored.sort(key=lambda x: x[1], reverse=True)
+    return scored[0][0]

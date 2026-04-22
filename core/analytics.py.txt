@@ -1,0 +1,24 @@
+from core.uploader import get_authenticated_service
+
+
+def fetch_video_stats(video_id):
+
+    youtube = get_authenticated_service()
+
+    response = youtube.videos().list(
+        part="statistics,snippet",
+        id=video_id
+    ).execute()
+
+    items = response.get("items", [])
+
+    if not items:
+        return None
+
+    stats = items[0]["statistics"]
+
+    return {
+        "views": int(stats.get("viewCount", 0)),
+        "likes": int(stats.get("likeCount", 0)),
+        "comments": int(stats.get("commentCount", 0))
+    }

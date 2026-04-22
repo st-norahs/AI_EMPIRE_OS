@@ -1,0 +1,15 @@
+import random
+
+HOOK_PATTERNS = [
+    "Nobody is talking about this, but {topic} is changing everything.",
+    "This is why {topic} will make some people rich overnight.",
+    "You are already late to {topic}… here’s what you missed.",
+    "In 12 months, {topic} will replace how money is made.",
+    "This hidden truth about {topic} is about to explode.",
+    "Most people will ignore this… and regret it later: {topic}.",
+    "This is how smart people are exploiting {topic} right now.",
+    "If you understand {topic}, you’re already ahead of 99% of people."
+]
+
+def generate_hooks(topic, n=5):
+    return [pattern.format(topic=topic) for pattern in random.sample(HOOK_PATTERNS, n)]

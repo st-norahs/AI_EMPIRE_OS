@@ -1,0 +1,27 @@
+import time
+from core.memory import load_memory, save_memory
+from core.analytics import fetch_video_stats
+
+
+def update_all():
+
+    memory = load_memory()
+
+    for video in memory.get("videos", []):
+
+        stats = fetch_video_stats(video["video_id"])
+
+        if stats:
+            video["views"] = stats["views"]
+            video["likes"] = stats["likes"]
+            video["score"] = stats["views"] + (stats["likes"] * 2)
+
+    save_memory(memory)
+
+
+def run_updater():
+
+    while True:
+        print("[UPDATING VIDEO STATS]")
+        update_all()
+        time.sleep(3600)  # every 1 hour

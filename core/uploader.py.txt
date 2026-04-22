@@ -1,0 +1,68 @@
+import os
+import pickle
+
+from google_auth_oauthlib.flow import InstalledAppFlow
+from google.auth.transport.requests import Request
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+
+
+def get_authenticated_service():
+
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cred_path = os.path.join(base, "client_secret.json")
+    token_path = os.path.join(base, "runtime", "token.pickle")
+
+    creds = None
+
+    if os.path.exists(token_path):
+        with open(token_path, "rb") as token:
+            creds = pickle.load(token)
+
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            flow = InstalledAppFlow.from_client_secrets_file(
+                cred_path, SCOPES
+            )
+            creds = flow.run_local_server(port=0)
+
+        with open(token_path, "wb") as token:
+            pickle.dump(creds, token)
+
+    return build("youtube", "v3", credentials=creds)
+
+
+def upload_video(video_path, title, description, tags):
+
+    youtube = get_authenticated_service()
+
+    body = {
+        "snippet": {
+            "title": title,
+            "description": description,
+            "tags": tags,
+            "categoryId": "22"  # People & Blogs
+        },
+        "status": {
+            "privacyStatus": "public"
+        }
+    }
+
+    media = MediaFileUpload(video_path, resumable=True)
+
+    request = youtube.videos().insert(
+        part="snippet,status",
+        body=body,
+        media_body=media
+    )
+
+    response = request.execute()
+
+    print("[YOUTUBE UPLOADED]")
+    print("VIDEO ID:", response.get("id"))
+
+    return response

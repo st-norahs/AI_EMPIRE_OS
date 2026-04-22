@@ -1,0 +1,25 @@
+from core.memory import load_memory
+
+
+def detect_best_niche():
+
+    memory = load_memory()
+    videos = memory.get("videos", [])
+
+    if len(videos) < 5:
+        return None
+
+    scores = {}
+
+    for v in videos:
+        topic = v.get("topic", "").lower()
+
+        for word in topic.split():
+            scores[word] = scores.get(word, 0) + v.get("views", 0)
+
+    ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+
+    if not ranked:
+        return None
+
+    return ranked[0][0]

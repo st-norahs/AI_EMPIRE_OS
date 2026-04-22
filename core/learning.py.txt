@@ -1,0 +1,33 @@
+from core.memory import load_memory
+
+
+def get_top_topics(limit=5):
+
+    memory = load_memory()
+    videos = memory.get("videos", [])
+
+    if not videos:
+        return []
+
+    # rank by views
+    ranked = sorted(videos, key=lambda x: x.get("views", 0), reverse=True)
+
+    return [v["topic"] for v in ranked[:limit]]
+
+
+def get_top_keywords():
+
+    memory = load_memory()
+    videos = memory.get("videos", [])
+
+    keywords = {}
+
+    for v in videos:
+        topic = v.get("topic", "").lower().split()
+
+        for word in topic:
+            keywords[word] = keywords.get(word, 0) + v.get("views", 0)
+
+    ranked = sorted(keywords.items(), key=lambda x: x[1], reverse=True)
+
+    return [k[0] for k in ranked[:10]]

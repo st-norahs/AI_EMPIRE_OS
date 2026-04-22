@@ -1,0 +1,23 @@
+import json
+import os
+from datetime import datetime
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TRACK_FILE = os.path.join(BASE, "runtime", "clicks.json")
+
+
+def log_click(link):
+
+    data = {}
+
+    if os.path.exists(TRACK_FILE):
+        with open(TRACK_FILE, "r") as f:
+            data = json.load(f)
+
+    if link not in data:
+        data[link] = []
+
+    data[link].append(str(datetime.now()))
+
+    with open(TRACK_FILE, "w") as f:
+        json.dump(data, f, indent=2)

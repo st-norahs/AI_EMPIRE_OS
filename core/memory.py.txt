@@ -1,0 +1,25 @@
+import json
+import os
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MEMORY_FILE = os.path.join(BASE, "runtime", "memory.json")
+
+
+def load_memory():
+    if not os.path.exists(MEMORY_FILE):
+        return {"videos": []}
+
+    with open(MEMORY_FILE, "r") as f:
+        return json.load(f)
+
+
+def save_memory(data):
+    os.makedirs(os.path.dirname(MEMORY_FILE), exist_ok=True)
+    with open(MEMORY_FILE, "w") as f:
+        json.dump(data, f, indent=2)
+
+
+def store_video(data):
+    memory = load_memory()
+    memory["videos"].append(data)
+    save_memory(memory)
